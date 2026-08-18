@@ -25,7 +25,10 @@ export default async function SupportPage() {
         <CardContent className="space-y-3 p-6 text-sm leading-7">
           <Badge variant="success">Premium actif</Badge>
           <p>
-            Écrivez à <a className="text-primary underline" href="mailto:support@e-facturepro.com">support@e-facturepro.com</a>{" "}
+            Écrivez à{" "}
+            <a className="text-primary underline" href="mailto:unc.saif@gmail.com">
+              unc.saif@gmail.com
+            </a>{" "}
             en indiquant l’e-mail du compte ({profile.email}).
           </p>
           <p className="text-muted-foreground">

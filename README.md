@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# eFacturePro
 
-## Getting Started
+SaaS français de **facturation électronique Factur-X** — [efacturepro.fr](https://efacturepro.fr).
 
-First, run the development server:
+Pour TPE, PME, auto-entrepreneurs et freelances. Réforme 2026 / 2027.
+
+**Free = sans compte.** Premium = compte + Stripe, **sans publicité**.
+
+## Démarrage
 
 ```bash
+cd facturxfacile
+cp .env.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 — les outils gratuits marchent **sans** Supabase ni Stripe.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js 15 (App Router) + TypeScript
+- Tailwind CSS + shadcn/ui · typo Geist
+- Supabase (Auth, Postgres, Storage) + RLS
+- Stripe Checkout + Customer Portal + Webhooks
+- `@stafyniaksacha/facturx` + `pdf-lib`
+- API Recherche d’entreprises (SIRENE)
 
-## Learn More
+## Freemium
 
-To learn more about Next.js, take a look at the following resources:
+| | Free | Premium |
+| --- | --- | --- |
+| Compte | Non | Oui |
+| Publicités | AdSense | Aucune |
+| Fichiers stockés | Jamais | Historique chiffré |
+| Générations | 8 / jour | Illimitées |
+| Profils | Minimum, Basic WL, Basic, **EN 16931** | + **Extended** |
+| Clients fréquents / batch / ZIP | Non | Oui |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+États Stripe : `free` · `active` · `canceled` · `past_due`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Stripe
 
-## Deploy on Vercel
+1. Price mensuel 12 € → `STRIPE_PRICE_PREMIUM_MONTHLY`
+2. Price annuel 108 € → `STRIPE_PRICE_PREMIUM_YEARLY`
+3. Webhook `https://efacturepro.fr/api/webhooks/stripe`
+4. Customer Portal activé
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Local : `stripe listen --forward-to localhost:3000/api/webhooks/stripe`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Supabase
+
+1. Exécuter `supabase/schema.sql` (profiles, invoices, **clients**, RLS `is_premium`)
+2. Bucket privé `invoices`
+3. Redirect auth : `/auth/callback`
+
+## Architecture
+
+```
+app/(marketing)     Accueil, tarifs, blog, légal, auth
+app/(outils)        Générateur, validateur, convertisseur, comparateur, simulateur
+app/dashboard       Premium : historique, batch, clients, profil, facturation, support
+app/api/facturx     generate / validate / convert / batch
+app/api/clients     Carnet clients (Premium + RLS)
+app/api/siren
+app/api/stripe      checkout + portal
+app/api/webhooks/stripe
+```
+
+## Avertissement
+
+Outil d’aide à la conformité. **Simulation indicative.** Ne remplace pas un expert-comptable, une Plateforme Agréée, ni une validation officielle de l’administration fiscale.

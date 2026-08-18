@@ -39,8 +39,16 @@ export async function buildVisualInvoicePdf(invoice: InvoiceData): Promise<Uint8
   const { width, height } = page.getSize();
 
   page.drawRectangle({ x: 0, y: height - 92, width, height: 92, color: INDIGO });
-  drawText(page, bold, "eFacturePro", 40, height - 42, 16, rgb(1, 1, 1));
-  drawText(page, font, "Facture electronique Factur-X", 40, height - 62, 10, rgb(0.8, 0.85, 1));
+  drawText(page, bold, invoice.seller.name || "Emetteur", 40, height - 42, 16, rgb(1, 1, 1));
+  drawText(
+    page,
+    font,
+    invoice.seller.siret ? `SIRET ${invoice.seller.siret}` : "Facture electronique Factur-X",
+    40,
+    height - 62,
+    10,
+    rgb(0.8, 0.85, 1)
+  );
   drawText(page, bold, invoice.typeCode === "381" ? "AVOIR" : "FACTURE", 430, height - 42, 18, rgb(1, 1, 1));
   drawText(page, font, invoice.number, 430, height - 62, 11, rgb(0.85, 0.88, 1));
 
@@ -122,7 +130,7 @@ export async function buildVisualInvoicePdf(invoice: InvoiceData): Promise<Uint8
   drawText(
     page,
     font,
-    `Document hybride Factur-X · XML CII embarque · ${PROFILE_META[invoice.profile].label}`,
+    `Genere par eFacturePro · Factur-X ${PROFILE_META[invoice.profile].label} · XML CII embarque`,
     56,
     38,
     8,

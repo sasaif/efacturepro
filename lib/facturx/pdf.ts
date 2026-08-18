@@ -1,7 +1,7 @@
 import { PDFDocument, RGB, StandardFonts, rgb } from "pdf-lib";
 import { computeTotals } from "@/lib/facturx/totals";
 import { PROFILE_META } from "@/lib/facturx/profiles";
-import { formatDateFr, formatEur } from "@/lib/utils";
+import { formatDateFr, formatEurPdf } from "@/lib/utils";
 import type { InvoiceData } from "@/types";
 
 const INDIGO = rgb(0.22, 0.31, 0.67);
@@ -24,7 +24,10 @@ function drawText(
 }
 
 function sanitize(text: string) {
-  return text.replace(/[^\x09\x0A\x0D\x20-\x7E\u00A0-\u024F]/g, "?");
+  return text
+    .replace(/[\u00A0\u202F\u2007\u2009]/g, " ")
+    .replace(/€/g, "EUR")
+    .replace(/[^\x09\x0A\x0D\x20-\x7E\u00A0-\u00FF]/g, "");
 }
 
 export async function buildVisualInvoicePdf(invoice: InvoiceData): Promise<Uint8Array> {
@@ -86,9 +89,9 @@ export async function buildVisualInvoicePdf(invoice: InvoiceData): Promise<Uint8
     const net = line.quantity * line.unitPrice;
     drawText(page, font, line.description.slice(0, 36), 40, y, 9);
     drawText(page, font, String(line.quantity), 210, y, 9);
-    drawText(page, font, formatEur(line.unitPrice, invoice.currency), 300, y, 9);
+    drawText(page, font, formatEurPdf(line.unitPrice), 300, y, 9);
     drawText(page, font, `${line.vatRate} %`, 370, y, 9);
-    drawText(page, font, formatEur(net, invoice.currency), 450, y, 9);
+    drawText(page, font, formatEurPdf(net), 450, y, 9);
     y -= 16;
   }
 
@@ -96,10 +99,10 @@ export async function buildVisualInvoicePdf(invoice: InvoiceData): Promise<Uint8
   page.drawLine({ start: { x: 340, y }, end: { x: width - 40, y }, thickness: 0.6, color: LINE });
   y -= 18;
   const rows: [string, string, boolean?][] = [
-    ["Total HT", formatEur(totals.lineTotal, invoice.currency)],
-    ["TVA", formatEur(totals.taxTotal, invoice.currency)],
-    ["Total TTC", formatEur(totals.grandTotal, invoice.currency), true],
-    ["Net a payer", formatEur(totals.duePayable, invoice.currency), true],
+    ["Total HT", formatEurPdf(totals.lineTotal)],
+    ["TVA", formatEurPdf(totals.taxTotal)],
+    ["Total TTC", formatEurPdf(totals.grandTotal), true],
+    ["Net a payer", formatEurPdf(totals.duePayable), true],
   ];
   for (const [label, value, emph] of rows) {
     drawText(page, emph ? bold : font, label, 360, y, 10, emph ? INDIGO : MUTED);

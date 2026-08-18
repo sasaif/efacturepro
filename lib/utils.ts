@@ -13,6 +13,17 @@ export function formatEur(amount: number, currency = "EUR") {
   }).format(amount);
 }
 
+/** Montants PDF (Helvetica) : pas d'espace insécable ni de symbole hors WinAnsi. */
+export function formatEurPdf(amount: number) {
+  const body = new Intl.NumberFormat("fr-FR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
+    .format(amount)
+    .replace(/[\u00A0\u202F\u2007\u2009]/g, " ");
+  return `${body} EUR`;
+}
+
 export function formatDateFr(iso: string) {
   if (!iso) return "—";
   const d = new Date(iso.includes("T") ? iso : `${iso}T00:00:00`);

@@ -1,6 +1,6 @@
 # eFacturePro
 
-SaaS français de **facturation électronique Factur-X** — [efacturepro.fr](https://efacturepro.fr).
+SaaS français de **facturation électronique Factur-X** — [e-facturepro.com](https://e-facturepro.com).
 
 Pour TPE, PME, auto-entrepreneurs et freelances. Réforme 2026 / 2027.
 
@@ -43,7 +43,7 @@ http://localhost:3000 — les outils gratuits marchent **sans** Supabase ni Stri
 
 1. Price mensuel 12 € → `STRIPE_PRICE_PREMIUM_MONTHLY`
 2. Price annuel 108 € → `STRIPE_PRICE_PREMIUM_YEARLY`
-3. Webhook `https://efacturepro.fr/api/webhooks/stripe`
+3. Webhook `https://e-facturepro.com/api/webhooks/stripe`
 4. Customer Portal activé
 
 Local : `stripe listen --forward-to localhost:3000/api/webhooks/stripe`

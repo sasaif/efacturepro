@@ -79,7 +79,7 @@ async function fetchSearch(query: string): Promise<SirenResult[]> {
   const res = await fetch(url.toString(), {
     headers: {
       Accept: "application/json",
-      "User-Agent": "eFacturePro/1.0 (https://efacturepro.fr)",
+      "User-Agent": "eFacturePro/1.0 (https://e-facturepro.com)",
     },
     next: { revalidate: 600 },
   });

@@ -11,7 +11,7 @@ export default function MentionsPage() {
       </p>
       <h2 className="mt-8 font-display text-xl font-semibold">Éditeur</h2>
       <p className="mt-2 text-sm leading-7 text-muted-foreground">
-        eFacturePro (efacturepro.fr) — outil SaaS d’aide à la génération et à la validation de factures électroniques au format Factur-X.
+        eFacturePro (e-facturepro.com) — outil SaaS d’aide à la génération et à la validation de factures électroniques au format Factur-X.
       </p>
       <h2 className="mt-8 font-display text-xl font-semibold">Hébergement</h2>
       <p className="mt-2 text-sm leading-7 text-muted-foreground">

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import Script from "next/script";
 import { Toaster } from "sonner";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@/lib/seo";
 import "./globals.css";
 
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           />
         ) : null}
         <Toaster richColors position="top-right" />
+        <Analytics />
       </body>
     </html>
   );

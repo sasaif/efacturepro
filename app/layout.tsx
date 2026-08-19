@@ -64,7 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {adsClient ? (
           <Script
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}`}
-            strategy="lazyOnload"
+            strategy="afterInteractive"
             crossOrigin="anonymous"
           />
         ) : null}

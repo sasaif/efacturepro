@@ -66,6 +66,9 @@ export function AdSlot({
     );
   }
 
+  // Client ID only = Auto ads (script dans layout). Pas de faux encadré.
+  if (client) return null;
+
   return (
     <aside
       aria-label={t.ads.label}

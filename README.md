@@ -4,7 +4,7 @@ SaaS français de **facturation électronique Factur-X** — [e-facturepro.com](
 
 Pour TPE, PME, auto-entrepreneurs et freelances. Réforme 2026 / 2027.
 
-**Free = sans compte.** Premium = compte + Stripe, **sans publicité**.
+**Free = sans compte.** Premium = compte + Stripe,  **sans publicité**.
 
 ## Démarrage
 

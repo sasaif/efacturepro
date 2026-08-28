@@ -63,6 +63,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="fr" suppressHydrationWarning>
+      <head>
+        {adsClient ? <meta name="google-adsense-account" content={adsClient} /> : null}
+      </head>
       <body className={`${geist.variable} ${geist.className} antialiased`} suppressHydrationWarning>
         {children}
         {adsClient ? (
